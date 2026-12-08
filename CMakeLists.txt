@@ -25,6 +25,18 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(raylib)
 target_compile_definitions(raylib PRIVATE SUPPORT_FILEFORMAT_HDR=1 SUPPORT_FILEFORMAT_JPG=1)
 
+# Standalone Asio is header-only. Expose it through an interface target so
+# consumers of Box3dEngine inherit the include path and standalone-mode define.
+FetchContent_Declare(asio
+    GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
+    GIT_TAG asio-1-30-2
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(asio)
+add_library(asio INTERFACE)
+target_include_directories(asio SYSTEM INTERFACE ${asio_SOURCE_DIR}/asio/include)
+target_compile_definitions(asio INTERFACE ASIO_STANDALONE)
+
 FetchContent_Declare(box3d
     GIT_REPOSITORY https://github.com/erincatto/box3d.git
     GIT_TAG v0.1.0
@@ -95,8 +107,8 @@ if(MINGW AND BOX3D_STATIC_GCC_RUNTIME)
     target_link_options(Box3dGame PRIVATE -static -static-libgcc -static-libstdc++)
     endif()
 
-target_link_libraries(Box3dEngine PUBLIC raylib box3d::box3d)
-target_link_libraries(Box3dGame PRIVATE Box3dEngine)
+target_link_libraries(Box3dEngine PUBLIC raylib box3d::box3d asio)
+target_link_libraries(Box3dGame PRIVATE Box3dEngine rlImGui imgui)
 add_custom_target(Box3dResources
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/resources

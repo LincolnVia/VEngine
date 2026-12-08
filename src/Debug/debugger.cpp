@@ -1,34 +1,51 @@
 #include "debugger.hpp"
+#include "raylib.h"
 #include <imgui.h>
+#include <raylib.h>
 
-
-void Debugger::Init()
-{
-     rlImGuiSetup(true); 	
-    ImGuiIO& io = ImGui::GetIO();
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-   
+void Debugger::Init() {
+  rlImGuiSetup(true);
+  initialized = true;
 }
-Debugger::~Debugger()
-{
+
+Debugger::~Debugger() {
+  if (initialized) {
     rlImGuiShutdown();
+  }
 }
 
-void Debugger::Render()
-{
-    rlImGuiBegin();			
-    // Create a window called "My First Tool", with a menu bar.
-ImGui::Begin("My First Tool");
+void Debugger::Render() {
+  if (!initialized) {
+    return;
+  }
 
+  rlImGuiBegin();
+  if (isOpen) {
+    ImGui::SetNextWindowSize(ImVec2(340.0f, 230.0f), ImGuiCond_FirstUseEver);
+    if (ImGui::Begin("VEngine Debugger", &isOpen)) {
+      ImGui::Text("FPS: %d", GetFPS());
+      ImGui::Text("Frame time: %.2f ms", GetFrameTime() * 1000.0f);
 
-// Display contents in a scrolling region
-ImGui::TextColored(ImVec4(1,1,0,1), "Important Stuff");
-ImGui::BeginChild("Scrolling");
-for (int n = 0; n < 50; n++)
-    ImGui::Text("%04d: Some text", n);
-ImGui::EndChild();
-ImGui::End();
-rlImGuiEnd();
+      if (world != nullptr) {
+        ImGui::Separator();
+        ImGui::Text("BSP loaded: %s", world->HasBspLevel() ? "yes" : "no");
+        ImGui::TextWrapped("Status: %s", world->GetBspStatus().c_str());
+        ImGui::Text("Scene objects: %zu", world->GetSceneObjects().size());
+        ImGui::Text("Runtime entities: %zu",
+                    world->getRuntimeEntities().size());
+      }
+      ImGui::Separator();
+      ImGui::Text("F3: toggle debugger");
+    }
+    ImGui::End();
+  } else {
+    HideCursor();
+  }
+  rlImGuiEnd();
 }
-void Debugger::Update()
-{}
+
+void Debugger::Update() {
+  if (IsKeyPressed(KEY_F3)) {
+    isOpen = !isOpen;
+  }
+}

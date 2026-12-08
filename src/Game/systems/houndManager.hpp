@@ -1,7 +1,7 @@
 #pragma once
 
 #include <engine/world/quakeBsp.hpp>
-#include <game/enemies/zombie.hpp>
+#include <game/actors/zombie.hpp>
 #include <game/world/entities.hpp>
 #include <vector>
 

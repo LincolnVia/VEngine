@@ -6,12 +6,16 @@ ConvertTextures: WARNING: invalid size data for skip
 ConvertTextures: WARNING: invalid size data for 100_1395_seamle
 ConvertTextures: WARNING: invalid size data for road2
 ConvertTextures: WARNING: invalid size data for barbage_contain
-ConvertTextures: WARNING: invalid size data for metal_bare_2
+ConvertTextures: WARNING: invalid size data for 20261112_222122
 ConvertTextures: WARNING: invalid size data for 100_1383_seamle
+ConvertTextures: WARNING: invalid size data for 20261109_043553
+ConvertTextures: WARNING: invalid size data for 20261101_171155
+ConvertTextures: WARNING: invalid size data for 20261102_201600
+ConvertTextures: WARNING: invalid size data for metal_bare_2
 Loading extended texinfo flags from initial_box3d.texinfo.json...
 Loading extended content flags from initial_box3d.content.json...
 WARNING: entity at (264 104 48) (info_hound_spawn) has empty key/value "model" ""
-109 entities read, 6 are lights.
+110 entities read, 6 are lights.
 
 --- Options Summary ---
 
@@ -19,7 +23,7 @@ DecompressAllVis: invalid visofs for leaf 0
 Embree_TraceInit: Embree version: 4.4.0
 Embree_TraceInit: 
 	0 sky faces
-	5038 solid faces
+	6169 solid faces
 	0 filtered faces
 	0 shadow-casting skip faces
 SetupLights: 6 initial lights
@@ -28,12 +32,12 @@ SetupLights: 6 after jittering
 Final count: 6 lights, 0 suns in use.
 0 surface light points in use.
 map uses color: false
-lightmap size (total): 44036
+lightmap size (total): 107716
 Lighting Completed.
 
 0 switchable light styles (32 max)
 Writing initial_box3d.bsp as Quake BSP bsp29
-0.413s seconds elapsed
+0.121s seconds elapsed
 0 empty lightmaps
 
 

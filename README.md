@@ -8,38 +8,39 @@ geometry, load loose textures, and use BSP player-start entities.
 
 - CMake 4.2 or newer
 - A Make-compatible build tool
-- MinGW-w64 (`x86_64-w64-mingw32-gcc`, `g++`, and `windres`) for Windows cross-compilation
+- MinGW-w64 (`x86_64-w64-mingw32-gcc`, `g++`, and `windres`)
 - Internet access during the first configuration to fetch dependencies
 
 ## Build
 
-Build for the current host by default:
+The current host platform is the default target:
 
 ```sh
-./build.sh --target Box3dGame
+./build.sh --game
 ```
 
-Cross-compile for Windows with MinGW-w64:
+Other targets:
 
 ```sh
-./build.sh --windows --target Box3dGame
+./build.sh --editor
+./build.sh --all
 ```
 
-Use `--target Box3dEditor` for the editor, `--jobs N` to set parallelism, and
-`--generator NAME` to select a CMake generator. Builds go to `build/native/`
-or `build/windows/` by default; `--build-dir DIR` overrides that path.
+Executables are written to the main project's `build/` directory. Pass
+`--windows` to cross-compile for Windows.
 
 ## Run
 
-Run `build/native/Box3dGame` on the host, or `build/windows/Box3dGame.exe` on
-Windows.
+```sh
+./build/Box3dGame.exe
+```
 
 The game loads `resources/scenes/initial_box3d.bsp` by default. To load a
 different BSP29 map, pass it on the command line or drag it onto the running
 window:
 
 ```sh
-./build/native/Box3dGame path/to/map.bsp
+./build/Box3dGame.exe path/to/map.bsp
 ```
 
 Runtime resources are copied beside the executable after each build.

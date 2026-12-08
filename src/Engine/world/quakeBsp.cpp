@@ -9,7 +9,7 @@
 #include "raylib.h"
 #include <box3d/collision.h>
 #include <box3d/types.h>
-#include <engine/physics/physics.hpp>
+#include <engine/gameplay/physics/physics.hpp>
 #include <raymath.h>
 
 #include <algorithm>

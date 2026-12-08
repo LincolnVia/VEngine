@@ -1,10 +1,10 @@
 #pragma once
 
 #include "box3d/id.h"
-#include "engine/engine.hpp"
+#include "engine/core/engine.hpp"
 #include "engine/world/entity.hpp"
 #include "engine/world/entityRegistry.hpp"
-#include <engine/physics/physics.hpp>
+#include <engine/gameplay/physics/physics.hpp>
 #include <engine/world/quakeBsp.hpp>
 #include <string>
 #include <unordered_map>
@@ -40,11 +40,13 @@ public:
 private:
   void RegisterEntitySpawners();
   void ClearSpawnedEntities();
+  void UpdateEntities();
   void SpawnTrigger(const Entity &entity);
   void SpawnDynamicProp(const Entity &entity);
   void SpawnWallbuy(const Entity &entity);
   void SpawnInteractable(const Entity &entity);
   void SpawnDoor(const Entity &entity);
+  void SpawnZombie(const Entity &entity);
   Engine &engine; // why is this here it should not by im not touching it
   EventListener eventListener;
   EntityRegistry entitySpawners;
@@ -57,7 +59,7 @@ private:
   std::vector<EntityData> sceneObjects;
   QuakeBspLevel quakeLevel;
   std::vector<std::unique_ptr<RuntimeEntity>> runtimeEntities;
-
+  std::vector<std::unique_ptr<RuntimeEntity>> inactiveruntimeEntities;
   std::string bspStatus = "Drop a Quake BSP29 file to load a level";
   bool isShutdown = false;
 

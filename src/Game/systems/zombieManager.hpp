@@ -1,9 +1,9 @@
 #pragma once
 
-#include <engine/entities.hpp>
+#include <engine/core/entities.hpp>
 
 #include <engine/world/quakeBsp.hpp>
-#include <game/enemies/zombie.hpp>
+#include <game/actors/zombie.hpp>
 #include <vector>
 
 namespace game {

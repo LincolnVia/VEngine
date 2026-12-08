@@ -1,6 +1,6 @@
 #include "zombieManager.hpp"
 #include "box3d/math_functions.h"
-#include "engine/graphics/graphics.hpp"
+#include "engine/rendering/graphics.hpp"
 #include "game/world/entities.hpp"
 #include "raylib.h"
 

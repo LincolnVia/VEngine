@@ -1,6 +1,6 @@
 #pragma once
 
-#include <engine/physics/physics.hpp>
+#include <engine/gameplay/physics/physics.hpp>
 #include <engine/world/entity.hpp>
 #include <utility>
 
@@ -14,7 +14,8 @@ struct wallbuy : engine::RuntimeEntity {
   int enabled = 1;
 
   wallbuy(engine::EntityData object, float scale)
-      : boxdef(std::move(object)), modelScale(scale) {}
+      : engine::RuntimeEntity(boxdef), boxdef(std::move(object)),
+        modelScale(scale) {}
   ~wallbuy() override { engine::DestroyRuntimeBody(boxdef); }
 };
 

@@ -5,6 +5,82 @@ map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save file" })
 map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit window" })
 map("n", "<leader>lR", "<cmd>Telescope find_files<CR>", { desc = "Open project files" })
 
+local function open_github_repo()
+	local output = vim.fn.system({ "gh", "repo", "list", "--json", "nameWithOwner", "--limit", "1000" })
+	if vim.v.shell_error ~= 0 then
+		vim.notify(vim.trim(output) ~= "" and vim.trim(output) or "Could not list GitHub repositories; check that gh is installed and authenticated", vim.log.levels.ERROR)
+		return
+	end
+
+	local ok, repos = pcall(vim.json.decode, output)
+	if not ok or type(repos) ~= "table" then
+		vim.notify("Could not parse the repository list returned by gh", vim.log.levels.ERROR)
+		return
+	end
+	if #repos == 0 then
+		vim.notify("No GitHub repositories found", vim.log.levels.INFO)
+		return
+	end
+
+	local base = vim.fn.expand("~/github/local")
+	local entries = {}
+	for _, repo in ipairs(repos) do
+		local full_name = repo.nameWithOwner
+		if type(full_name) == "string" then
+			local name = full_name:match("([^/]+)$")
+			local flat_path = base .. "/" .. name
+			local owner_path = base .. "/" .. full_name
+			local path = vim.fn.isdirectory(owner_path) == 1 and owner_path or flat_path
+			entries[#entries + 1] = { display = full_name, path = path }
+		end
+	end
+
+	local finders = require("telescope.finders")
+	local pickers = require("telescope.pickers")
+	local conf = require("telescope.config").values
+	pickers.new({}, {
+		prompt_title = "GitHub repositories (local)",
+		finder = finders.new_table({
+			results = entries,
+			entry_maker = function(entry)
+				return { value = entry, display = entry.display, ordinal = entry.display }
+			end,
+		}),
+		sorter = conf.generic_sorter({}),
+		attach_mappings = function(prompt_bufnr, map)
+			local actions = require("telescope.actions")
+			local action_state = require("telescope.actions.state")
+			local function open_selected()
+				local selection = action_state.get_selected_entry()
+				actions.close(prompt_bufnr)
+				if not selection then
+					return
+				end
+				local path = selection.value.path
+				if vim.fn.isdirectory(path) ~= 1 then
+					local parent = vim.fn.fnamemodify(path, ":h")
+					if vim.fn.mkdir(parent, "p") == 0 and vim.fn.isdirectory(parent) ~= 1 then
+						vim.notify("Could not create directory: " .. parent, vim.log.levels.ERROR)
+						return
+					end
+					vim.notify("Cloning " .. selection.value.display .. "...", vim.log.levels.INFO)
+					local clone_output = vim.fn.system({ "gh", "repo", "clone", selection.value.display, path })
+					if vim.v.shell_error ~= 0 then
+						vim.notify(vim.trim(clone_output) ~= "" and vim.trim(clone_output) or "Could not clone " .. selection.value.display, vim.log.levels.ERROR)
+						return
+					end
+				end
+				vim.cmd.cd(vim.fn.fnameescape(path))
+				require("telescope.builtin").find_files({ cwd = path })
+			end
+			map("i", "<CR>", open_selected)
+			map("n", "<CR>", open_selected)
+			return true
+		end,
+	}):find()
+end
+map("n", "<leader>gR", open_github_repo, { desc = "Open local GitHub repository" })
+
 local function create_unity_script(kind)
 	local templates = {
 		MonoBehaviour = function(class_name)

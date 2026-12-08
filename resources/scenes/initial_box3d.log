@@ -9,15 +9,15 @@ Output file: /Users/lincoln/projects/VEngine/resources/scenes/initial_box3d.bsp
 
 INFO: using built-in palette.
 WARNING: No wad or _wad key exists in the worldmodel
-    115 entities
-      6 unique textures
-     32 texinfos
-     76 unique planes
+    116 entities
+     10 unique textures
+     45 texinfos
+     92 unique planes
 
 INFO: world extents calculated to 3208 units
-     8 brushes
-    49 sides
-     2 side bevels
+    11 brushes
+    67 sides
+     8 side bevels
 
             0 texture frames added
 WARNING: unable to find texture skip
@@ -26,70 +26,78 @@ WARNING: texture 100_1395_seamless name too long for Quake miptex
 WARNING: unable to find texture road2
 WARNING: unable to find texture barbage_container
 WARNING: texture barbage_container name too long for Quake miptex
-WARNING: unable to find texture metal_bare_2
+WARNING: unable to find texture 20261112_222122095_iOS
+WARNING: texture 20261112_222122095_iOS name too long for Quake miptex
 WARNING: unable to find texture 100_1383_seamless
 WARNING: texture 100_1383_seamless name too long for Quake miptex
+WARNING: unable to find texture 20261109_043553701_iOS
+WARNING: texture 20261109_043553701_iOS name too long for Quake miptex
+WARNING: unable to find texture 20261101_171155987_iOS
+WARNING: texture 20261101_171155987_iOS name too long for Quake miptex
+WARNING: unable to find texture 20261102_201600158_iOS
+WARNING: texture 20261102_201600158_iOS name too long for Quake miptex
+WARNING: unable to find texture metal_bare_2
 Processing hull 0...
-    7 SOLID brushes
-    7 brushes total
-    43 visible sides
-INFO: calculating BSP for 7 brushes with 43 sides
-     7 brushes
-    43 visible faces
-    81 nodes
-    49 expensive split nodes
-    32 mid-split nodes
-    82 leaves
-    28 SOLID leafs
-    54 EMPTY leafs
-    82 leafs total
+    10 SOLID brushes
+    10 brushes total
+    61 visible sides
+INFO: calculating BSP for 10 brushes with 61 sides
+    10 brushes
+    61 visible faces
+    100 nodes
+     68 expensive split nodes
+     32 mid-split nodes
+    101 leaves
+     31 SOLID leafs
+     70 EMPTY leafs
+    101 leafs total
     17 max tree height
      9 avg tree height
-    382 tree portals
+    485 tree portals
 WARNING: Reached occupant "info_hound_spawn" at (264 104 48), no filling performed.
 Leak file written to initial_box3d.pts
             3 portals written to initial_box3d.leak.prt
-    382 tree portals
-    202 sides visible
-      101 makefaces
-       16 merged
-    4,841 subdivided
+    485 tree portals
+    256 sides visible
+      128 makefaces
+       21 merged
+    5,904 subdivided
     2 nodes pruned
-    26 SOLID leafs
-    54 EMPTY leafs
-    80 leafs total
+    29 SOLID leafs
+    70 EMPTY leafs
+    99 leafs total
     17 max tree height
      9 avg tree height
-       732 edges added by tjunctions
-     4,925 faces optimized through MWT
-    10,581 triangles computed from MWT
-       112 faces created via optimization of MWT triangles
-    10,329 edges
-     5,038 faces
+     1,030 edges added by tjunctions
+     6,008 faces optimized through MWT
+    13,047 triangles computed from MWT
+       158 faces created via optimization of MWT triangles
+    12,694 edges
+     6,169 faces
 Processing hull 1...
-WARNING: Reached occupant "info_player_start" at (-128 208 40), no filling performed.
+WARNING: Reached occupant "info_hound_spawn" at (264 104 48), no filling performed.
 Processing hull 2...
-WARNING: Reached occupant "prop_dynamic" at (0 90 84), no filling performed.
+WARNING: Reached occupant "info_hound_spawn" at (264 104 48), no filling performed.
 Writing initial_box3d.bsp as Quake BSP bsp29
 Wrote initial_box3d.bsp
 
 count   lump name    byte size 
       2 models              128
-    108 planes             2160
-   5323 vertexes          63876
-     85 nodes              2040
-     31 texinfos           1240
-   5061 faces            101220
-    284 clipnodes          2272
-     62 leafs              1736
-   5094 marksurfaces      10188
-  10379 edges             41516
-  20756 surfedges         83024
-      6 textures            268
+    131 planes             2620
+   6561 vertexes          78732
+    104 nodes              2496
+     44 texinfos           1760
+   6192 faces            123840
+    349 clipnodes          2792
+     78 leafs              2184
+   6272 marksurfaces      12544
+  12744 edges             50976
+  25486 surfedges        101944
+     10 textures            444
         lightdata             0
         visdata               0
-        entdata           10060
+        entdata           10229
 
-0.237s seconds elapsed
+0.061s seconds elapsed
 
 

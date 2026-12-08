@@ -1,6 +1,6 @@
 #pragma once
 
-#include "engine/engine.hpp"
+#include "engine/core/engine.hpp"
 #include "quakeBsp.hpp"
 #include <box3d/box3d.h>
 #include <filesystem>

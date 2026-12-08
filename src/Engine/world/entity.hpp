@@ -1,15 +1,19 @@
 #pragma once
 
 #include <box3d/id.h>
-#include <engine/physics/physics.hpp>
+#include <engine/gameplay/physics/physics.hpp>
 
 namespace engine {
 
 class FirstPersonCharacter;
-
+static int nextRuntimeindex = 0;
 class RuntimeEntity {
 public:
-  RuntimeEntity() = default;
+  RuntimeEntity(EntityData &_boxdef) : boxdef(_boxdef) {
+
+    id = nextRuntimeindex;
+    nextRuntimeindex++;
+  }
   RuntimeEntity(const b3BodyId &playerId);
   RuntimeEntity(const RuntimeEntity &) = delete;
   RuntimeEntity &operator=(const RuntimeEntity &) = delete;
@@ -17,9 +21,10 @@ public:
   virtual void Update() {}
   virtual void Update(const b3BodyId &playerId) {}
   virtual void Interact(FirstPersonCharacter &first_person_character) {}
-
   virtual void Interact() {}
   virtual void Draw() {}
+  int id = 0;
+  EntityData &boxdef;
 };
 
 inline void DestroyRuntimeBody(EntityData &object) {
@@ -28,12 +33,5 @@ inline void DestroyRuntimeBody(EntityData &object) {
     object.bodyId = b3_nullBodyId;
   }
 }
-class PhysicsEntity : public RuntimeEntity {
-public:
-  PhysicsEntity(b3BodyId id) : bodyId(id) {}
-
-private:
-  b3BodyId bodyId;
-};
 
 } // namespace engine

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "engine/box3d_world.hpp"
-#include "engine/template/first_person_character.hpp"
+#include "engine/core/box3d_world.hpp"
+#include "engine/gameplay/characters/first_person_character.hpp"
 #include <cstdio>
 namespace game {
 
